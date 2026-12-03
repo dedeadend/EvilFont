@@ -100,7 +100,7 @@ You can also support the development through a donation:
 
 ## 🙌 Credits
 
-- **Emoji Assets**: This project uses emoji font files from [apple-emoji-linux](https://github.com/samuelngs/apple-emoji-linux). These assets are used under the terms of the **Apache-2.0 License**.
+- **Emoji Assets**: This project uses emoji font files from [apple-emoji-linux](https://github.com/samuelngs/apple-emoji-linux) and [MFFMEmoji](https://github.com/mistu01/MFFMEmoji).
 - **Typography**: Special thanks to all the typeface designers for their beautiful open-source fonts.
 
 
