@@ -20,7 +20,7 @@ Transform your Android UI with **EvilFont**. This systemless module lets you **i
 - ⚙️ **Interactive Installer**: Use your device's **volume keys** to navigate and select your desired font and emoji style during the installation process.
 - 🧩 **Modular Selection**: You're in full control. Choose to install **only a font**, **only the emoji pack**, or **combine both** for a complete UI makeover.
 - 🎨 **Curated Font Library**: Choose from over a dozen beautiful and open-source Arabic/Persian fonts.
-- 🤩 **Multiple Emoji Versions**: Now supporting **iOS 18.4** and **macOS 26** emoji styles. Select the one that suits you best.
+- 🤩 **Multiple Emoji Versions**: Now supporting **iOS 26.4** and **iOS 18.4** emoji styles. Select the one that suits you best.
 - 🛡️ **Systemless**: All customizations are applied without touching your `/system` partition, keeping SafetyNet/Play Integrity happy.
 - ⚡ **Lightweight**: Designed to have no noticeable impact on system performance.
 - 🫧 **Compatibility**: Works on most AOSP and custom-skinned Android versions.
@@ -33,7 +33,7 @@ EvilFont is installed as a systemless root module. During installation, the inte
 The available resources are:
 
 - **Arabic & Persian Fonts**: A collection of open-source typefaces with different styles.
-- **Apple Emoji**: Emoji packs based on **iOS 18.4** and **macOS 26**.
+- **Apple Emoji**: Emoji packs based on **iOS 26.4** and **iOS 18.4**.
 
 You can install a font, an emoji pack, or both at the same time. The selected resources are applied through the module environment without modifying the original `/system` partition.
 
