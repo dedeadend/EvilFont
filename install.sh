@@ -26,15 +26,15 @@ print_modname() {
     ui_print " "
     ui_print " "
     ui_print " Developed by DeDeadend"
-    ui_print "      version 2.0"
+    ui_print "      version 2.2"
     ui_print " "
     ui_print " "
 }
 
-FONTS="Vazirmatn(Recommended) Baloo_Bhaijaan_2 Beiruti El_Messiri Estedad Harmattan IBM_Plex_Sans_Arabic Markazi_Text Noto_Sans_Arabic Parastoo Playpen_Sans_Arabic Reem_Kufi Vazirmatn_Round_Dots Zain"
-TOTAL_FONTS=14
+FONTS="Vazirmatn(Recommended) Baloo_Bhaijaan_2 Beiruti Dastkhat_Diamond Dastkhat_Round El_Messiri Estedad Harmattan IBM_Plex_Sans_Arabic Markazi_Text Noto_Sans_Arabic Parastoo Playpen_Sans_Arabic Reem_Kufi Vazirmatn_Round_Dots Zain"
+TOTAL_FONTS=16
 
-EMOJI_VERSIONS="iOS_18.4(Recommended) macOS_26(Experimental)"
+EMOJI_VERSIONS="iOS_26.4(Recommended) iOS_18.4"
 TOTAL_EMOJI=2
 
 get_key() {
@@ -152,32 +152,41 @@ select_emoji_version() {
     done
 }
 
+
 on_install() {
     ui_print " "
-    ui_print " ── Extracting resources..."
-    unzip -o "$ZIPFILE" 'fonts/*' -d "$MODPATH" >&2
-    unzip -o "$ZIPFILE" 'emojis/*' -d "$MODPATH" >&2
-    
+    ui_print " ➕ Preparing installation..."
+
+    rm -rf "$MODPATH/fonts"
+    rm -rf "$MODPATH/emojis"
+    rm -rf "$MODPATH/system/fonts"
+    rm -f "$MODPATH/emoji_status.conf"
     mkdir -p "$MODPATH/system/fonts"
+
+    SELECTED_EMOJI="Stock"
+    SELECTED_FONT="Stock"
 
     select_yes_no "Install Custom Font?"
     INSTALL_FONT=$?
 
     if [ "$INSTALL_FONT" = "0" ]; then
         select_font
-        
+
         ui_print " "
-        ui_print " ── Installing: $SELECTED_FONT Font"
-        
-        if [ -d "$MODPATH/fonts/$SELECTED_FONT" ]; then
-            cp -f "$MODPATH/fonts/$SELECTED_FONT"/* "$MODPATH/system/fonts/"
+        ui_print " ➕ Installing: $SELECTED_FONT Font"
+
+        if unzip -o -j "$ZIPFILE" \
+            "fonts/$SELECTED_FONT/*" \
+            -d "$MODPATH/system/fonts" >&2 &&
+            find "$MODPATH/system/fonts" -type f | grep -q .; then
             ui_print " ✔️ Font installed successfully"
         else
-            ui_print " ✖️ Font folder not found!"
+            ui_print " ✖️ Font extraction failed!"
+            rm -rf "$MODPATH/system/fonts"
+            mkdir -p "$MODPATH/system/fonts"
             SELECTED_FONT="Stock"
         fi
     else
-        SELECTED_FONT="Stock"
         ui_print " "
         ui_print " ✖️ Skipped font installation"
     fi
@@ -187,22 +196,22 @@ on_install() {
 
     if [ "$INSTALL_EMOJI" = "0" ]; then
         select_emoji_version
-        
+
         ui_print " "
-        ui_print " ── Installing: $SELECTED_EMOJI Emoji"
-        
-        if [ -f "$MODPATH/emojis/$SELECTED_EMOJI/NotoColorEmoji.ttf" ]; then
-            cp -f "$MODPATH/emojis/$SELECTED_EMOJI/NotoColorEmoji.ttf" "$MODPATH/system/fonts/"
-            echo "ON" > "$MODPATH/emoji_status.conf"
+        ui_print " ➕ Installing: $SELECTED_EMOJI Emoji"
+
+        if unzip -o -j "$ZIPFILE" \
+            "emojis/$SELECTED_EMOJI/NotoColorEmoji.ttf" \
+            -d "$MODPATH/system/fonts" >&2 &&
+            [ -f "$MODPATH/system/fonts/NotoColorEmoji.ttf" ]; then
+            SELECTED_EMOJI="Apple $SELECTED_EMOJI"
             ui_print " ✔️ Emoji installed successfully"
-            EMOJI_STATUS="Apple $SELECTED_EMOJI"
         else
-            ui_print " ✖️ Emoji file not found!"
-            EMOJI_STATUS="Stock"
+            rm -rf "$MODPATH/system/fonts"
+            SELECTED_EMOJI="Stock"
+            ui_print " ✖️ Emoji extraction failed!"
         fi
     else
-        EMOJI_STATUS="Stock"
-        echo "OFF" > "$MODPATH/emoji_status.conf"
         ui_print " "
         ui_print " ✖️ Skipped Apple Emoji"
     fi
@@ -213,11 +222,7 @@ on_install() {
     ui_print "━━━━━━━━━━━━━━━━━━━━━━"
     ui_print " "
     ui_print "  Font : $SELECTED_FONT"
-    if [ "$EMOJI_STATUS" != "Stock" ]; then
-        ui_print "  Emoji: Apple $SELECTED_EMOJI"
-    else
-        ui_print "  Emoji: Stock"
-    fi
+    ui_print "  Emoji: $SELECTED_EMOJI"
     ui_print " "
     ui_print "  🔄 Reboot to apply"
     ui_print " "
